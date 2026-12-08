@@ -18,58 +18,70 @@ def pages(path):
         if len(batch) < 100:
             return result
     raise RuntimeError("Pagination limit reached")
-def esc(v): return html.escape(str(v), quote=True)
-def label(x,y,v,size=13,color="#c2cce2",weight="normal"):
-    return f'<text x="{x}" y="{y}" fill="{color}" font-family="Arial, sans-serif" font-size="{size}" font-weight="{weight}">{esc(v)}</text>'
-def rect(x,y,w,h,color,rx=4):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{color}"/>'
-def svg(name,title,w,h,body):
-    data = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="#101722" stroke="#35405a"/>{label(20,32,title,17,"#f1f5f9","bold")}{body}</svg>\n'
-    (ASSETS / name).write_text(data,encoding="utf-8")
+def esc(v):
+    return html.escape(str(v), quote=True)
+
+def text(x, y, value, size=14, color="#aab8ca", weight=400):
+    return f'<text x="{x}" y="{y}" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{size}" font-weight="{weight}">{esc(value)}</text>'
+
+def rect(x,y,w,h,fill,rx=0):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"/>'
+
+def save(name,w,h,body,aria):
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(aria)}"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="#111722" stroke="#303b4e"/>{body}</svg>\n'
+    (ASSETS/name).write_text(svg,encoding="utf-8")
+
+def project_card(index,r):
+    name=r["name"]
+    title=name if len(name)<=31 else name[:30]+"…"
+    detail=r["language"] or "Repository"
+    stars=r["stargazers_count"]
+    if stars: detail += f"  ·  {stars} " + ("star" if stars==1 else "stars")
+    body=rect(15,18,3,64,"#a99af4",1.5)+text(31,35,"PUBLIC REPOSITORY",10,"#9fadd0",700)+text(31,59,title,16 if len(title)>25 else 21,"#edf1fa",700)+text(31,81,detail,13)+text(398,59,"↗",19,"#a99af4",700)
+    save(f"project-{index}.svg",440,100,body,name)
+
 def main():
-    profile = api(f"/users/{USER}")
-    public = [r for r in pages(f"/users/{USER}/repos?type=owner") if not r["private"]]
-    active = [r for r in public if not r["fork"] and not r["archived"] and r["name"].lower()!=USER]
-    languages = collections.Counter()
+    profile=api(f"/users/{USER}")
+    public=[r for r in pages(f"/users/{USER}/repos?type=owner") if not r["private"]]
+    active=[r for r in public if not r["fork"] and not r["archived"] and r["name"].lower()!=USER]
+    languages=collections.Counter()
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        for counts in pool.map(lambda r:api(f"/repos/{USER}/{r['name']}/languages"), active):
+        for counts in pool.map(lambda r:api(f"/repos/{USER}/{r['name']}/languages"),active):
             languages.update(counts)
-    items = [("Public repositories",len(public)),("Stars earned",sum(r["stargazers_count"] for r in public if not r["fork"])),("Repository forks",sum(r["forks_count"] for r in public if not r["fork"])),("Followers",profile["followers"])]
-    body = ""
+    items=[("Repositories",len(public)),("Stars",sum(r["stargazers_count"] for r in public if not r["fork"])),("Forks",sum(r["forks_count"] for r in public if not r["fork"])),("Followers",profile["followers"])]
+    body=text(26,35,"PUBLIC GITHUB ACTIVITY",13,"#b6a4ff",700)
     for i,(name,value) in enumerate(items):
-        x=20+(i%2)*210; y=83+(i//2)*71
-        body += label(x,y,value,29,"#b8a2ff","bold")+label(x,y+21,name,12)
-    body += label(20,207,"Public GitHub data",11,"#8b9ab2")
-    svg("stats.svg","GitHub stats",440,220,body)
-    palette=["#a78bfa","#48bce3","#f3ac6e","#77d6ba","#f18caa","#a5b4ce"]
-    top=languages.most_common(5); total=sum(languages.values())
+        x=26+i*216
+        body+=text(x,91,value,37,"#f1f5f9",700)+text(x,115,name,15)
+    body+='<path d="M26 137H874" stroke="#303b4e" stroke-width="1"/>'+text(26,165,"LANGUAGE DISTRIBUTION",13,"#b6a4ff",700)
+    palette=["#b6a4ff","#62bde4","#e7ab78","#7dceb5","#d895ba","#8292ab"]
+    top=languages.most_common(5)
+    total=sum(languages.values())
     if total and len(languages)>5: top.append(("Other",total-sum(v for _,v in top)))
-    body=""
-    x=20
+    x=26
     if total:
         for i,(name,v) in enumerate(top):
-            w=400*v/total
-            body+=rect(round(x,2),48,round(w,2),9,palette[i],0); x+=w
-            lx=20+(i%2)*210; ly=87+(i//2)*36
-            body+=rect(lx,ly-9,9,9,palette[i])+label(lx+15,ly,f"{name[:19]} {100*v/total:.1f}%",12)
-    else: body+=label(20,85,"No language data available")
-    body+=label(20,207,"Code bytes · active original public repositories",11,"#8b9ab2")
-    svg("languages.svg","Top languages",440,220,body)
-    recent=sorted(active,key=lambda r:r["pushed_at"] or "",reverse=True)[:6]
-    body=""
-    for i,r in enumerate(recent):
-        x=20+(i%3)*293; y=73+(i//3)*53
-        body+=label(x,y,r["name"][:31],14,"#dbe6f8","bold")+label(x,y+20,"Last push: "+(r["pushed_at"] or "Unknown")[:10],12,"#8b9ab2")
-    svg("activity.svg","Recent public repository activity",900,162,body)
+            w=848*v/total
+            body+=rect(round(x,3),181,round(w,3),10,palette[i])
+            x+=w
+            lx=26+(i%3)*289
+            ly=213+(i//3)*34
+            body+=rect(lx,ly,9,9,palette[i],2)+text(lx+17,ly+9,f"{name[:20]}  ·  {100*v/total:.1f}%",15,"#dbe4f2",500)
+    else:
+        body+=text(26,222,"No language data available")
+    save("stats.svg",900,282,body,"Public GitHub activity and languages by code size")
     featured=sorted(active,key=lambda r:(r["stargazers_count"],r["pushed_at"] or ""),reverse=True)[:6]
-    lines=["<!-- projects:start -->","| Project | Language | Stars |","| --- | --- | ---: |"]
-    for r in featured:
-        name=r["name"]
-        lines.append(f"| [{name}](https://github.com/{USER}/{name}) | {r['language'] or '—'} | {r['stargazers_count']} |")
-    lines.append("<!-- projects:end -->")
+    lines=["<!-- projects:start -->",'<div align="center">']
+    for i,r in enumerate(featured,1):
+        project_card(i,r)
+        name=esc(r["name"])
+        lines.append(f'  <a href="https://github.com/{USER}/{name}"><img width="49%" src="./assets/project-{i}.svg" alt="{name}" /></a>')
+    lines+=["</div>","<!-- projects:end -->"]
     path=ROOT/"README.md"
     readme=path.read_text(encoding="utf-8")
-    a=readme.index("<!-- projects:start -->"); b=readme.index("<!-- projects:end -->")+len("<!-- projects:end -->")
+    a=readme.index("<!-- projects:start -->")
+    b=readme.index("<!-- projects:end -->")+len("<!-- projects:end -->")
     path.write_text(readme[:a]+"\n".join(lines)+readme[b:],encoding="utf-8")
+
 if __name__=="__main__":
     main()
