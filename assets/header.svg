@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="randheimer — systems engineering">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#151022"/></linearGradient><linearGradient id="metal" x1="0" x2="0" y2="1"><stop stop-color="#f8fafc"/><stop offset=".52" stop-color="#b5c3d9"/><stop offset="1" stop-color="#687b99"/></linearGradient><linearGradient id="line"><stop stop-color="#8267ef"/><stop offset="1" stop-color="#4abde4"/></linearGradient></defs>
+<rect x="1" y="1" width="898" height="208" rx="12" fill="url(#bg)" stroke="#35405a"/>
+<path d="M0 164H190L224 198H680L715 164H900M0 38H135L160 13H740L765 38H900" fill="none" stroke="#51628b" opacity=".42"/>
+<path d="M29 70V29H71M829 181H871V140" fill="none" stroke="url(#line)" stroke-width="2"/>
+<text x="450" y="111" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="68" letter-spacing="3" fill="url(#metal)">RANDHEIMER</text>
+<rect x="324" y="130" width="252" height="2" rx="1" fill="url(#line)"/>
+<text x="450" y="158" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="2" fill="#c2cce2">SYSTEMS / SOFTWARE / ENGINEERING</text>
+</svg>
