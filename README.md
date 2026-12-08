@@ -87,8 +87,6 @@ func main() {
 </div>
 <!-- projects:end -->
 
-[All public repositories](https://github.com/randheimer?tab=repositories)
-
 ---
 
 ## GitHub stats
@@ -96,8 +94,6 @@ func main() {
 <div align="center">
   <img width="100%" src="./assets/stats.svg" alt="Public GitHub statistics and language distribution" />
 </div>
-
-<sub>Public repository data · languages by code size · [GitHub activity](https://github.com/randheimer?tab=overview)</sub>
 
 ---
 
