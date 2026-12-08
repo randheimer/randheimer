@@ -28,7 +28,6 @@ import "fmt"
 
 type Stack struct {
 	Kernel     []string
-	Offensive  []string
 	Reverse    []string
 	Protectors []string
 	Tools      []string
@@ -51,7 +50,6 @@ func main() {
 		Role: "Systems Engineer",
 		Stack: Stack{
 			Kernel:     []string{"Windows Drivers", "Hypervisors", "Custom OS"},
-			Offensive:  []string{"Lua Obfuscation", "Enterprise Obfuscation", "Memory Encryption"},
 			Reverse: []string{
 				"Advanced IDA Pro", "Static & Dynamic Analysis",
 				"Binary Analysis", "Hooking", "Anti-Debug Bypass",
@@ -79,14 +77,14 @@ func main() {
 ## Featured projects
 
 <!-- projects:start -->
-| Project | Language | Stars |
-| --- | --- | ---: |
-| [RamCleaner](https://github.com/randheimer/RamCleaner) | Go | 2 |
-| [neon-strike](https://github.com/randheimer/neon-strike) | TypeScript | 0 |
-| [ida-stringdecrypt](https://github.com/randheimer/ida-stringdecrypt) | Python | 0 |
-| [PDF-Fusion](https://github.com/randheimer/PDF-Fusion) | Python | 0 |
-| [anticheat-mechanisms-explained](https://github.com/randheimer/anticheat-mechanisms-explained) | — | 0 |
-| [adguard](https://github.com/randheimer/adguard) | — | 0 |
+<div align="center">
+  <a href="https://github.com/randheimer/RamCleaner"><img width="49%" src="./assets/project-1.svg" alt="RamCleaner" /></a>
+  <a href="https://github.com/randheimer/neon-strike"><img width="49%" src="./assets/project-2.svg" alt="neon-strike" /></a>
+  <a href="https://github.com/randheimer/ida-stringdecrypt"><img width="49%" src="./assets/project-3.svg" alt="ida-stringdecrypt" /></a>
+  <a href="https://github.com/randheimer/PDF-Fusion"><img width="49%" src="./assets/project-4.svg" alt="PDF-Fusion" /></a>
+  <a href="https://github.com/randheimer/anticheat-mechanisms-explained"><img width="49%" src="./assets/project-5.svg" alt="anticheat-mechanisms-explained" /></a>
+  <a href="https://github.com/randheimer/adguard"><img width="49%" src="./assets/project-6.svg" alt="adguard" /></a>
+</div>
 <!-- projects:end -->
 
 [All public repositories](https://github.com/randheimer?tab=repositories)
@@ -96,12 +94,10 @@ func main() {
 ## GitHub stats
 
 <div align="center">
-  <img width="49%" src="./assets/stats.svg" alt="Public GitHub statistics" />
-  <img width="49%" src="./assets/languages.svg" alt="Languages by public repository code size" />
-  <img width="100%" src="./assets/activity.svg" alt="Recently updated public repositories" />
+  <img width="100%" src="./assets/stats.svg" alt="Public GitHub statistics and language distribution" />
 </div>
 
-<sub>Public repository data · refreshed every 6 hours by GitHub Actions · [GitHub activity](https://github.com/randheimer?tab=overview)</sub>
+<sub>Public repository data · languages by code size · [GitHub activity](https://github.com/randheimer?tab=overview)</sub>
 
 ---
 
