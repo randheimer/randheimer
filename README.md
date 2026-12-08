@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>randheimer</h1>
+<img src="./assets/header.svg" width="100%" alt="randheimer — systems engineering" />
 
 Kernel drivers, hypervisors, reverse engineering.
 
@@ -19,8 +19,7 @@ Kernel drivers, hypervisors, reverse engineering.
 
 ## About
 
-<details>
-<summary>about.go</summary>
+**`about.go`**
 
 ```go
 package main
@@ -62,44 +61,35 @@ func main() {
 }
 ```
 
-</details>
-
----
-
-## Tech stack
-
-| Area | What I use |
-|---|---|
-| Languages | C++, Rust, C, Go, Assembly, Lua, Python, JavaScript |
-| Kernel and systems | Windows kernel drivers, hypervisors, custom OS |
-| Reverse engineering | Binary analysis, hooking, anti-debug bypass |
-| Obfuscation | Lua obfuscation, enterprise obfuscation, memory encryption |
-| Tools and platforms | Git, GitHub, VS Code, Windows, Linux, Electron |
 
 ---
 
 ## Featured projects
 
-<div align="center">
+<!-- projects:start -->
+| Project | Repository |
+| --- | --- |
+| PDF-Fusion | [Source code](https://github.com/randheimer/PDF-Fusion) |
+| roblox-multi-instance | [Source code](https://github.com/randheimer/roblox-multi-instance) |
+| neon-strike | [Source code](https://github.com/randheimer/neon-strike) |
+| auto-typewriter | [Source code](https://github.com/randheimer/auto-typewriter) |
+| Cleaner | [Source code](https://github.com/randheimer/Cleaner) |
+| RamCleaner | [Source code](https://github.com/randheimer/RamCleaner) |
+<!-- projects:end -->
 
-<a href="https://github.com/randheimer/PDF-Fusion">
-  <img alt="PDF-Fusion" src="https://github-readme-stats.vercel.app/api/pin/?username=randheimer&repo=PDF-Fusion&theme=radical&hide_border=true&bg_color" />
-</a>
-<a href="https://github.com/randheimer/roblox-multi-instance">
-  <img alt="roblox-multi-instance" src="https://github-readme-stats.vercel.app/api/pin/?username=randheimer&repo=roblox-multi-instance&theme=radical&hide_border=true&bg_color" />
-</a>
-
-</div>
+[All public repositories](https://github.com/randheimer?tab=repositories)
 
 ---
 
 ## GitHub stats
 
 <div align="center">
-  <img width="32%" src="https://github-readme-stats.vercel.app/api?username=randheimer&show_icons=true&theme=radical&count_private=true&hide_border=true&bg_color=0D1117" alt="GitHub Stats" />
-  <img width="32%" src="https://streak-stats.demolab.com?user=randheimer&theme=radical&hide_border=true&background=0D1117" alt="GitHub Streak" />
-  <img width="32%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=randheimer&layout=compact&theme=radical&hide_border=true&bg_color=0D1117&langs_count=8" alt="Top Languages" />
+  <img width="49%" src="./assets/stats.svg" alt="Public GitHub statistics" />
+  <img width="49%" src="./assets/languages.svg" alt="Languages by public repository code size" />
+  <img width="100%" src="./assets/activity.svg" alt="Recently updated public repositories" />
 </div>
+
+<sub>Public repository data · refreshed every 6 hours by GitHub Actions · [GitHub activity](https://github.com/randheimer?tab=overview)</sub>
 
 ---
 
@@ -109,6 +99,6 @@ func main() {
 
 *Anonymous*
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" alt="" width="100%"/>
+
 
 </div>
