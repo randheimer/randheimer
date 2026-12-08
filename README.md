@@ -2,7 +2,7 @@
 
 <img src="./assets/header.svg" width="100%" alt="randheimer — systems engineering" />
 
-Kernel drivers, hypervisors, reverse engineering.
+Kernel drivers, hypervisors, advanced reverse engineering & binary analysis.
 
 [![Profile Views](https://komarev.com/ghpvc/?username=randheimer&color=blueviolet&style=for-the-badge)](https://github.com/randheimer)
 [![GitHub followers](https://img.shields.io/github/followers/randheimer?style=for-the-badge&color=blue)](https://github.com/randheimer?tab=followers)
@@ -27,10 +27,11 @@ package main
 import "fmt"
 
 type Stack struct {
-	Kernel    []string
-	Offensive []string
-	Reverse   []string
-	Tools     []string
+	Kernel     []string
+	Offensive  []string
+	Reverse    []string
+	Protectors []string
+	Tools      []string
 }
 
 type Engineer struct {
@@ -49,10 +50,21 @@ func main() {
 		Name: "randheimer",
 		Role: "Systems Engineer",
 		Stack: Stack{
-			Kernel:    []string{"Windows Drivers", "Hypervisors", "Custom OS"},
-			Offensive: []string{"Lua Obfuscation", "Enterprise Obfuscation", "Memory Encryption"},
-			Reverse:   []string{"Binary Analysis", "Hooking", "Anti-Debug Bypass"},
-			Tools:     []string{"KaizerIDE", "PDF-Fusion", "Game Tools", "System Utilities"},
+			Kernel:     []string{"Windows Drivers", "Hypervisors", "Custom OS"},
+			Offensive:  []string{"Lua Obfuscation", "Enterprise Obfuscation", "Memory Encryption"},
+			Reverse: []string{
+				"Advanced IDA Pro", "Static & Dynamic Analysis",
+				"Binary Analysis", "Hooking", "Anti-Debug Bypass",
+				"Obfuscated & Virtualized Binaries",
+			},
+			Protectors: []string{
+				"VMProtect (VMP)", "Themida",
+				"Custom VMProtect Variants", "Custom Binary Protectors",
+			},
+			Tools: []string{
+				"IDA Pro", "KaizerIDE", "PDF-Fusion",
+				"Game Tools", "System Utilities",
+			},
 		},
 		Languages: []string{"C++", "Rust", "Go", "C", "Assembly", "Lua", "Python", "JavaScript"},
 	}
