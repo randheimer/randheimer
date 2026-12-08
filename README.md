@@ -67,14 +67,14 @@ func main() {
 ## Featured projects
 
 <!-- projects:start -->
-| Project | Repository |
-| --- | --- |
-| PDF-Fusion | [Source code](https://github.com/randheimer/PDF-Fusion) |
-| roblox-multi-instance | [Source code](https://github.com/randheimer/roblox-multi-instance) |
-| neon-strike | [Source code](https://github.com/randheimer/neon-strike) |
-| auto-typewriter | [Source code](https://github.com/randheimer/auto-typewriter) |
-| Cleaner | [Source code](https://github.com/randheimer/Cleaner) |
-| RamCleaner | [Source code](https://github.com/randheimer/RamCleaner) |
+| Project | Language | Stars |
+| --- | --- | ---: |
+| [RamCleaner](https://github.com/randheimer/RamCleaner) | Go | 2 |
+| [neon-strike](https://github.com/randheimer/neon-strike) | TypeScript | 0 |
+| [ida-stringdecrypt](https://github.com/randheimer/ida-stringdecrypt) | Python | 0 |
+| [PDF-Fusion](https://github.com/randheimer/PDF-Fusion) | Python | 0 |
+| [anticheat-mechanisms-explained](https://github.com/randheimer/anticheat-mechanisms-explained) | — | 0 |
+| [adguard](https://github.com/randheimer/adguard) | — | 0 |
 <!-- projects:end -->
 
 [All public repositories](https://github.com/randheimer?tab=repositories)
