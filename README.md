@@ -79,11 +79,11 @@ func main() {
 <!-- projects:start -->
 <div align="center">
   <a href="https://github.com/randheimer/RamCleaner"><img width="49%" src="./assets/project-1.svg" alt="RamCleaner" /></a>
-  <a href="https://github.com/randheimer/neon-strike"><img width="49%" src="./assets/project-2.svg" alt="neon-strike" /></a>
-  <a href="https://github.com/randheimer/anticheat-mechanisms-explained"><img width="49%" src="./assets/project-3.svg" alt="anticheat-mechanisms-explained" /></a>
-  <a href="https://github.com/randheimer/ida-stringdecrypt"><img width="49%" src="./assets/project-4.svg" alt="ida-stringdecrypt" /></a>
-  <a href="https://github.com/randheimer/PDF-Fusion"><img width="49%" src="./assets/project-5.svg" alt="PDF-Fusion" /></a>
-  <a href="https://github.com/randheimer/adguard"><img width="49%" src="./assets/project-6.svg" alt="adguard" /></a>
+  <a href="https://github.com/randheimer/Trackhania"><img width="49%" src="./assets/project-2.svg" alt="Trackhania" /></a>
+  <a href="https://github.com/randheimer/neon-strike"><img width="49%" src="./assets/project-3.svg" alt="neon-strike" /></a>
+  <a href="https://github.com/randheimer/anticheat-mechanisms-explained"><img width="49%" src="./assets/project-4.svg" alt="anticheat-mechanisms-explained" /></a>
+  <a href="https://github.com/randheimer/ida-stringdecrypt"><img width="49%" src="./assets/project-5.svg" alt="ida-stringdecrypt" /></a>
+  <a href="https://github.com/randheimer/PDF-Fusion"><img width="49%" src="./assets/project-6.svg" alt="PDF-Fusion" /></a>
 </div>
 <!-- projects:end -->
 
